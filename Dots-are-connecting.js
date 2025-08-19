@@ -24,3 +24,31 @@ function connectTheDots(paper) {
 }
 
 // or
+
+function connectTheDots(paper) {
+	let arr = paper.split("\n").map((e) => e.split(""));
+	let letters = paper.match(/[a-z]/g).sort();
+
+	for (let i = 0; i < letters.length - 1; i++) {
+		let cur = letters[i];
+		let next = letters[i + 1];
+
+		let curY = arr.findIndex((row) => row.includes(cur));
+		let curX = arr[curY].findIndex((col) => col === cur);
+
+		let nextY = arr.findIndex((row) => row.includes(next));
+		let nextX = arr[nextY].findIndex((col) => col === next);
+
+		let dirY = Math.sign(nextY - curY);
+		let dirX = Math.sign(nextX - curX);
+
+		let dist = Math.max(Math.abs(curY - nextY), Math.abs(nextX - curX)) - 1;
+
+		for (let j = 0; j < dist; j++) {
+			curY += dirY;
+			curX += dirX;
+			if (!/[a-z]/.test(arr[curY][curX])) arr[curY][curX] = "*";
+		}
+	}
+	return arr.map((row) => row.join("").replace(/[a-z]/g, "*")).join("\n");
+}
