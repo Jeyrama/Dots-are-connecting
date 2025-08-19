@@ -7,3 +7,6 @@ Notes:
   The paper is rectangular - \n terminates every line
   All input is valid
 */
+
+
+// Solution
