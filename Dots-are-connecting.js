@@ -22,3 +22,5 @@ function connectTheDots(paper) {
   });
   return paper.reduce((s,r) => s+r.join('')+'\n','');
 }
+
+// or
